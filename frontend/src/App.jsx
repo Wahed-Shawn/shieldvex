@@ -127,13 +127,21 @@ export default function App(){
    </div>
    <p className="honest">Honest limits: automated output is a likelihood with reasons, never a final verdict. We promise 24-hour filing speed — never platform removal.</p></section>
   <section id="pricing" className="band light"><h2>Pricing for <em>creators first.</em></h2>
-   <div className="cols">
-    <div className="price reveal"><h3>Free Check</h3><b>BDT 0</b><p>Image, message, and link checks with reports. Live today.</p></div>
-    <div className="price reveal"><h3>Creator Guard</h3><b>BDT 2,999<small>/month</small></b><p>Photo Guard, misuse monitoring, priority reports. Early access.</p></div>
-    <div className="price reveal"><h3>Incident Pack</h3><b>BDT 15,000<small>/case</small></b><p>Evidence pack, human verification, takedown filing, GD dossier. Early access.</p></div>
+   <div className="cols cols4">
+    <div className="price reveal"><h3>Free Trial</h3><b>৳0</b><p>5 credits, one-time. Photo Guard and Real/Fake preview. Check live today.</p></div>
+    <div className="price reveal"><h3>Pay-Per-Report</h3><b>৳99<small> / $1</small></b><p>One verifiable PDF report. No subscription. bKash &amp; Nagad.</p></div>
+    <div className="price reveal"><h3>Pro</h3><b>৳600<small>/month · $5</small></b><p>Unlimited Photo Guard + 3 PDF reports. Early access.</p></div>
+    <div className="price reveal"><h3>Pro Plus</h3><b>৳1,200<small>/month · $10</small></b><p>Unlimited Photo Guard + 10 PDF reports. Early access.</p></div>
    </div></section>
   <section id="team" className="band"><h2>Team <em>ShieldVex.</em></h2>
-   <p className="teamline">Built in Bangladesh for creators whose face is their business — starting with a working check engine, growing into guard and stop.</p>
+   <p className="teamline">Built in Bangladesh for creators whose face is their business — Department of CSE, IIUC. Hult Prize 2026–27 · SDG 16 &amp; SDG 5.</p>
+   <div className="cols cols4">
+    <div className="price reveal"><h3>Aritra Dev Tirtha</h3><p>Team Lead &amp; Business Strategy — roadmap, unit economics, partnerships.</p></div>
+    <div className="price reveal"><h3>Samir Bin Abdul Karim</h3><p>Marketing &amp; GTM — Reels engine, creator seeding, outreach.</p></div>
+    <div className="price reveal"><h3>Ashabul Yamin Tuhin</h3><p>AI &amp; Backend Engineer — Photo Guard, verification models, serverless GPU.</p></div>
+    <div className="price reveal"><h3>Wahed Chowdhury Shawn</h3><p>Full-Stack Developer — web UI, zero-storage pipeline, bKash checkout.</p></div>
+   </div>
+   <p className="honest">Contact: <a href="mailto:aritradev222@gmail.com">aritradev222@gmail.com</a></p>
    <p className="honest">Prototype models: CIFAKE image benchmark (4,000 samples), mixed phishing text corpus (20,136 records), URL benchmark (10,000 samples). Estimates can be wrong — never use alone for payments, identity, or legal decisions.</p></section>
   <footer className="bottom reveal"><span>🛡 Shield<b>Vex</b></span><span>English-first, Bangla support · Identity guarded</span></footer>
   {result&&<section className="print-sheet"><header><b>SHIELDVEX</b><small>ONE-PAGE ANALYSIS REPORT</small></header>
