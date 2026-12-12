@@ -1,0 +1,24 @@
+DATASET ATTRIBUTION, LABELS, AND LICENSE NOTES
+
+This package includes three datasets. Check original licenses and upstream data cards before reuse, redistribution, or commercial deployment; this summary does not replace the original terms.
+
+1) CIFAKE images — 4,000 sampled files (2,000 REAL + 2,000 FAKE)
+CIFAKE authors: Jordan J. Bird and Ahmad Lotfi.
+- Source repository: https://github.com/jordan-bird/CIFAKE-Real-and-AI-Generated-Synthetic-Images
+- Paper: Bird, J. J. & Lotfi, A. (2024), “CIFAKE: Image Classification and Explainable Identification of AI-Generated Synthetic Images,” IEEE Access; preprint https://arxiv.org/abs/2303.14126
+- REAL images originate from CIFAR-10, by Alex Krizhevsky and Geoffrey Hinton: https://www.cs.toronto.edu/~kriz/cifar.html
+- FAKE images were generated for CIFAKE using Stable Diffusion 1.4.
+- The source CIFAKE repository states that its dataset is published under the same MIT license as CIFAR-10 and links to https://github.com/wichtounet/cifar-10/blob/master/LICENSE.
+- Sampling: 2,000 random entries per class from the source training folders using seed 2026. Original file mapping is in dataset/sample_manifest.csv.
+
+2) Phishing message/email/text corpus — 20,136 records
+- Source: the `texts.json` content in https://huggingface.co/datasets/ealvaradob/phishing-dataset
+- The dataset card labels records `1=Phishing` and `0=Benign`, describes a compilation of email, SMS/message, URLs, and website text sources, and lists Apache-2.0 for the compiled Hugging Face dataset.
+- The card describes component sources with potentially distinct provenance/terms. Review its full dataset card and original component sources before redistribution or commercial use. The project contains all nonempty unique text rows; it does not alter source label values.
+
+3) PhiUSIIL URLs — 10,000 sampled rows (5,000 per class)
+- Prasad, A. & Chandra, S. (2024). PhiUSIIL Phishing URL Dataset. UCI Machine Learning Repository. https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset
+- UCI source license: Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+- UCI label `1=legitimate`, `0=phishing`. In the project's `phishing_urls.csv`, `risk_label` is converted to `1=phishing`, `0=legitimate`; `uci_label` retains the original label. The sample uses seed 2026. The API model uses only URL strings, not the additional UCI webpage-derived features.
+
+The associated notebook and app are an educational prototype. Predictions are not evidence of fraud, authenticity, or safety.

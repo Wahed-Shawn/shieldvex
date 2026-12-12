@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: shieldvex-api
+    runtime: python
+    plan: free
+    buildCommand: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install -r backend/requirements.txt
+    startCommand: python backend/app.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: FRONTEND_ORIGIN
+        value: "*"
