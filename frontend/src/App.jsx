@@ -133,13 +133,15 @@ export default function App(){
     <div className="price reveal"><h3>Pro</h3><b>৳600<small>/month · $5</small></b><p>Unlimited Photo Guard + 3 PDF reports. Early access.</p></div>
     <div className="price reveal"><h3>Pro Plus</h3><b>৳1,200<small>/month · $10</small></b><p>Unlimited Photo Guard + 10 PDF reports. Early access.</p></div>
    </div></section>
-  <section id="team" className="band"><h2>Team <em>ShieldVex.</em></h2>
+  <section id="team" className="band team-shield">
+   <svg className="team-watermark" viewBox="0 0 300 360" aria-hidden="true"><path d="M150 10 L285 70 V190 C285 270 225 325 150 350 C75 325 15 270 15 190 V70 Z" fill="none" stroke="#46231a" strokeWidth="5"/><path d="M150 38 L258 86 V188 C258 252 210 298 150 320 C90 298 42 252 42 188 V86 Z" fill="none" stroke="#2c2824" strokeWidth="2"/></svg>
+   <h2>Team <em>ShieldVex.</em></h2>
    <p className="teamline">Built in Bangladesh for creators whose face is their business — Department of CSE, IIUC. Hult Prize 2026–27 · SDG 16 &amp; SDG 5.</p>
-   <div className="cols cols4">
-    <div className="price reveal"><h3>Aritra Dev Tirtha</h3><p>Team Lead &amp; Business Strategy — roadmap, unit economics, partnerships.</p><a className="team-mail" href="mailto:aritradev222@gmail.com">aritradev222@gmail.com</a></div>
-    <div className="price reveal"><h3>Samir Bin Abdul Karim</h3><p>Marketing &amp; GTM — Reels engine, creator seeding, outreach.</p><a className="team-mail" href="mailto:not.samir.00@gmail.com">not.samir.00@gmail.com</a></div>
-    <div className="price reveal"><h3>Ashabul Yamin Tuhin</h3><p>AI &amp; Backend Engineer — Photo Guard, verification models, serverless GPU.</p><a className="team-mail" href="mailto:ashabulyamintuhin@gmail.com">ashabulyamintuhin@gmail.com</a></div>
-    <div className="price reveal"><h3>Wahed Chowdhury Shawn</h3><p>Full-Stack Developer — web UI, zero-storage pipeline, bKash checkout.</p><a className="team-mail" href="mailto:wahedchowdhuryshawn@gmail.com">wahedchowdhuryshawn@gmail.com</a></div>
+   <div className="team-rows">
+    <div className="team-row reveal"><span className="num">01</span><div><h3>Aritra Dev Tirtha</h3><p>Team Lead &amp; Business Strategy — <a href="mailto:aritradev222@gmail.com">aritradev222@gmail.com</a></p></div></div>
+    <div className="team-row reveal"><span className="num">02</span><div><h3>Samir Bin Abdul Karim</h3><p>Marketing &amp; GTM — <a href="mailto:not.samir.00@gmail.com">not.samir.00@gmail.com</a></p></div></div>
+    <div className="team-row reveal"><span className="num">03</span><div><h3>Ashabul Yamin Tuhin</h3><p>AI &amp; Backend Engineer — <a href="mailto:ashabulyamintuhin@gmail.com">ashabulyamintuhin@gmail.com</a></p></div></div>
+    <div className="team-row reveal"><span className="num">04</span><div><h3>Wahed Chowdhury Shawn</h3><p>Full-Stack Developer — <a href="mailto:wahedchowdhuryshawn@gmail.com">wahedchowdhuryshawn@gmail.com</a></p></div></div>
    </div>
    <p className="honest">Prototype models: CIFAKE image benchmark (4,000 samples), mixed phishing text corpus (20,136 records), URL benchmark (10,000 samples). Estimates can be wrong — never use alone for payments, identity, or legal decisions.</p></section>
   <footer className="bottom reveal"><span>🛡 Shield<b>Vex</b></span><span>English-first, Bangla support · Identity guarded</span></footer>
