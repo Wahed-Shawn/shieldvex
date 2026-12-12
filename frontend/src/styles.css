@@ -151,3 +151,6 @@ linear-gradient(to bottom,#0e0d0c 0%,transparent 12%,transparent 88%,#0e0d0c 100
 .contact-grid small{display:block;color:#aca69c;margin-top:5px;font-size:13px;word-break:break-all}
 @media(max-width:900px){.contact-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.contact-grid{grid-template-columns:1fr}}
+
+.team-mail{display:inline-block;margin-top:12px;color:#ffcdb6;font-size:13px;text-decoration:none;border-bottom:1px solid #c2411f;padding-bottom:2px;word-break:break-all}
+.team-mail:hover{color:#f6f2ea}
