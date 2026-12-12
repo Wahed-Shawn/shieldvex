@@ -136,3 +136,18 @@ linear-gradient(to bottom,#0e0d0c 0%,transparent 12%,transparent 88%,#0e0d0c 100
 .cols4{grid-template-columns:repeat(4,1fr)}
 @media(max-width:900px){.cols4{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.cols4{grid-template-columns:1fr}}
+
+.contact{margin-top:72px;border-top:1px solid #2c2824;padding-top:48px}
+.contact-kicker{letter-spacing:.34em;font-size:12px;color:#ffcdb6;font-weight:700}
+.contact h3{font-size:clamp(34px,4vw,58px);letter-spacing:-1.5px;margin:14px 0 8px}
+.contact h3 em{font-family:Georgia,serif;font-style:italic;font-weight:400;color:#ffcdb6}
+.contact-mail{display:inline-block;font-size:clamp(22px,3vw,40px);font-weight:700;letter-spacing:-1px;color:#f6f2ea;text-decoration:none;border-bottom:2px solid #c2411f;padding-bottom:6px;transition:color .3s ease,border-color .3s ease}
+.contact-mail:hover{color:#ffcdb6;border-color:#ffcdb6}
+.contact-mail span{color:#c2411f}
+.contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:44px}
+.contact-grid a{color:#f6f2ea;text-decoration:none;border-top:1px solid #2c2824;padding-top:16px;transition:border-color .3s ease}
+.contact-grid a:hover{border-color:#c2411f}
+.contact-grid b{display:block;font-size:16px}
+.contact-grid small{display:block;color:#aca69c;margin-top:5px;font-size:13px;word-break:break-all}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.contact-grid{grid-template-columns:1fr}}

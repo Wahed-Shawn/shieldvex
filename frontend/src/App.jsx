@@ -141,7 +141,14 @@ export default function App(){
     <div className="price reveal"><h3>Ashabul Yamin Tuhin</h3><p>AI &amp; Backend Engineer — Photo Guard, verification models, serverless GPU.</p></div>
     <div className="price reveal"><h3>Wahed Chowdhury Shawn</h3><p>Full-Stack Developer — web UI, zero-storage pipeline, bKash checkout.</p></div>
    </div>
-   <p className="honest">Contact: <a href="mailto:aritradev222@gmail.com">aritradev222@gmail.com</a></p>
+   <div className="contact reveal"><span className="contact-kicker">CONTACT</span><h3>Talk to <em>Team ShieldVex.</em></h3>
+    <a className="contact-mail" href="mailto:aritradev222@gmail.com">aritradev222@gmail.com <span>↗</span></a>
+    <div className="contact-grid">
+     <a href="mailto:aritradev222@gmail.com"><b>Aritra Dev Tirtha</b><small>Team Lead · aritradev222@gmail.com</small></a>
+     <a href="mailto:not.samir.00@gmail.com"><b>Samir Bin Abdul Karim</b><small>Marketing &amp; GTM · not.samir.00@gmail.com</small></a>
+     <a href="mailto:ashabulyamintuhin@gmail.com"><b>Ashabul Yamin Tuhin</b><small>AI &amp; Backend · ashabulyamintuhin@gmail.com</small></a>
+     <a href="mailto:wahedchowdhuryshawn@gmail.com"><b>Wahed Chowdhury Shawn</b><small>Full-Stack · wahedchowdhuryshawn@gmail.com</small></a>
+    </div></div>
    <p className="honest">Prototype models: CIFAKE image benchmark (4,000 samples), mixed phishing text corpus (20,136 records), URL benchmark (10,000 samples). Estimates can be wrong — never use alone for payments, identity, or legal decisions.</p></section>
   <footer className="bottom reveal"><span>🛡 Shield<b>Vex</b></span><span>English-first, Bangla support · Identity guarded</span></footer>
   {result&&<section className="print-sheet"><header><b>SHIELDVEX</b><small>ONE-PAGE ANALYSIS REPORT</small></header>
