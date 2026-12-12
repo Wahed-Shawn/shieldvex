@@ -18,8 +18,7 @@ export default function App(){
  const[history,setHistory]=useState([]),[notice,setNotice]=useState(''),[femaleFront,setFemaleFront]=useState(true),[health,setHealth]=useState(null)
  const active=MODES.find(m=>m.id===mode)
  useEffect(()=>{const t=setInterval(()=>setFemaleFront(f=>!f),4200);return()=>clearInterval(t)},[])
- useEffect(()=>{const els=document.querySelectorAll('.reveal');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});els.forEach(el=>io.observe(el));return()=>io.disconnect()},[])
- useEffect(()=>{let raf=0;const onScroll=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const y=Math.min(window.scrollY,700);document.documentElement.style.setProperty('--parallax',`${y*.06}px`)})};window.addEventListener('scroll',onScroll,{passive:true});onScroll();return()=>{window.removeEventListener('scroll',onScroll);cancelAnimationFrame(raf)}},[])
+ useEffect(()=>{if(!('IntersectionObserver' in window))return;document.documentElement.classList.add('js-reveal');const els=document.querySelectorAll('.reveal');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});els.forEach(el=>io.observe(el));return()=>io.disconnect()},[])
  useEffect(()=>{fetch(`${API}/api/health`).then(r=>r.json()).then(setHealth).catch(()=>setHealth(null))},[result])
  function chooseImage(f){if(!f)return;if(!f.type.startsWith('image/')){setError('Choose a JPG, PNG, or WEBP image.');return}if(f.size>10*1024*1024){setError('Image must be smaller than 10 MB.');return}setFile(f);setPreview(URL.createObjectURL(f));setResult(null);setError('')}
  function switchMode(id){setMode(id);setResult(null);setError('')}
@@ -73,9 +72,9 @@ export default function App(){
      <span className="upload-btn" onClick={e=>{e.stopPropagation();switchMode('image');document.getElementById('check')?.scrollIntoView({behavior:'smooth'});if(file)setTimeout(()=>analyze(),450);else heroInputRef.current?.click()}}>{busy?'Checking…':'Guard & check'}</span></div>
     <input ref={heroInputRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={e=>{switchMode('image');chooseImage(e.target.files?.[0])}}/>
     <div className="features">
-     <div className="row reveal"><span className="num">01</span><div><h2>Photo Guard</h2><p>Your original registered and guarded. Proof: yours first. <i>Early access</i></p></div></div>
-     <div className="row reveal"><span className="num">02</span><div><h2>Verified Report</h2><p>AI-generated or misused? Verified report, one-click takedown. <i>Check live today</i></p></div></div>
-     <div className="row reveal"><span className="num">03</span><div><h2>Privacy Guarantee</h2><p>Identity guarded. Reports carry no private content.</p></div></div>
+     <div className="row"><span className="num">01</span><div><h2>Photo Guard</h2><p>Your original registered and guarded. Proof: yours first. <i>Early access</i></p></div></div>
+     <div className="row"><span className="num">02</span><div><h2>Verified Report</h2><p>AI-generated or misused? Verified report, one-click takedown. <i>Check live today</i></p></div></div>
+     <div className="row"><span className="num">03</span><div><h2>Privacy Guarantee</h2><p>Identity guarded. Reports carry no private content.</p></div></div>
     </div>
     <p className="foot">Live today: image, message &amp; link checks · English-first, Bangla support · 24-hour filing SLA</p>
    </section>
