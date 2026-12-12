@@ -141,8 +141,6 @@ export default function App(){
     <div className="price reveal"><h3>Ashabul Yamin Tuhin</h3><p>AI &amp; Backend Engineer — Photo Guard, verification models, serverless GPU.</p><a className="team-mail" href="mailto:ashabulyamintuhin@gmail.com">ashabulyamintuhin@gmail.com</a></div>
     <div className="price reveal"><h3>Wahed Chowdhury Shawn</h3><p>Full-Stack Developer — web UI, zero-storage pipeline, bKash checkout.</p><a className="team-mail" href="mailto:wahedchowdhuryshawn@gmail.com">wahedchowdhuryshawn@gmail.com</a></div>
    </div>
-   <div className="contact reveal"><span className="contact-kicker">CONTACT</span><h3>Talk to <em>Team ShieldVex.</em></h3>
-    <a className="contact-mail" href="mailto:aritradev222@gmail.com">aritradev222@gmail.com <span>↗</span></a></div>
    <p className="honest">Prototype models: CIFAKE image benchmark (4,000 samples), mixed phishing text corpus (20,136 records), URL benchmark (10,000 samples). Estimates can be wrong — never use alone for payments, identity, or legal decisions.</p></section>
   <footer className="bottom reveal"><span>🛡 Shield<b>Vex</b></span><span>English-first, Bangla support · Identity guarded</span></footer>
   {result&&<section className="print-sheet"><header><b>SHIELDVEX</b><small>ONE-PAGE ANALYSIS REPORT</small></header>
