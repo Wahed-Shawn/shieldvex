@@ -18,6 +18,8 @@ export default function App(){
  const[history,setHistory]=useState([]),[notice,setNotice]=useState(''),[femaleFront,setFemaleFront]=useState(true),[health,setHealth]=useState(null)
  const active=MODES.find(m=>m.id===mode)
  useEffect(()=>{const t=setInterval(()=>setFemaleFront(f=>!f),4200);return()=>clearInterval(t)},[])
+ useEffect(()=>{const els=document.querySelectorAll('.reveal');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});els.forEach(el=>io.observe(el));return()=>io.disconnect()},[])
+ useEffect(()=>{let raf=0;const onScroll=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const y=Math.min(window.scrollY,700);document.documentElement.style.setProperty('--parallax',`${y*.06}px`)})};window.addEventListener('scroll',onScroll,{passive:true});onScroll();return()=>{window.removeEventListener('scroll',onScroll);cancelAnimationFrame(raf)}},[])
  useEffect(()=>{fetch(`${API}/api/health`).then(r=>r.json()).then(setHealth).catch(()=>setHealth(null))},[result])
  function chooseImage(f){if(!f)return;if(!f.type.startsWith('image/')){setError('Choose a JPG, PNG, or WEBP image.');return}if(f.size>10*1024*1024){setError('Image must be smaller than 10 MB.');return}setFile(f);setPreview(URL.createObjectURL(f));setResult(null);setError('')}
  function switchMode(id){setMode(id);setResult(null);setError('')}
@@ -71,9 +73,9 @@ export default function App(){
      <span className="upload-btn" onClick={e=>{e.stopPropagation();switchMode('image');document.getElementById('check')?.scrollIntoView({behavior:'smooth'});if(file)setTimeout(()=>analyze(),450);else heroInputRef.current?.click()}}>{busy?'Checking…':'Guard & check'}</span></div>
     <input ref={heroInputRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={e=>{switchMode('image');chooseImage(e.target.files?.[0])}}/>
     <div className="features">
-     <div className="row"><span className="num">01</span><div><h2>Photo Guard</h2><p>Your original registered and guarded. Proof: yours first. <i>Early access</i></p></div></div>
-     <div className="row"><span className="num">02</span><div><h2>Verified Report</h2><p>AI-generated or misused? Verified report, one-click takedown. <i>Check live today</i></p></div></div>
-     <div className="row"><span className="num">03</span><div><h2>Privacy Guarantee</h2><p>Identity guarded. Reports carry no private content.</p></div></div>
+     <div className="row reveal"><span className="num">01</span><div><h2>Photo Guard</h2><p>Your original registered and guarded. Proof: yours first. <i>Early access</i></p></div></div>
+     <div className="row reveal"><span className="num">02</span><div><h2>Verified Report</h2><p>AI-generated or misused? Verified report, one-click takedown. <i>Check live today</i></p></div></div>
+     <div className="row reveal"><span className="num">03</span><div><h2>Privacy Guarantee</h2><p>Identity guarded. Reports carry no private content.</p></div></div>
     </div>
     <p className="foot">Live today: image, message &amp; link checks · English-first, Bangla support · 24-hour filing SLA</p>
    </section>
@@ -85,9 +87,9 @@ export default function App(){
    </section>
   </main>
   <section id="check" className="check">
-   <div className="check-head"><h2>Check <em>now.</em></h2><p>{active.desc}</p>
+   <div className="check-head reveal"><h2>Check <em>now.</em></h2><p>{active.desc}</p>
     <p className="health">{health?`Engine connected · image ${health.models.image?'ready':'not trained'} · message ${health.models.text?'ready':'not trained'} · link ${health.models.url?'ready':'not trained'}`:'Engine not reachable — start the Flask API on port 5000.'}</p></div>
-   <div className="tabs" role="tablist">{MODES.map(m=><button key={m.id} role="tab" aria-selected={mode===m.id} className={mode===m.id?'tab on':'tab'} onClick={()=>switchMode(m.id)}>{m.name}</button>)}</div>
+   <div className="tabs reveal" role="tablist">{MODES.map(m=><button key={m.id} role="tab" aria-selected={mode===m.id} className={mode===m.id?'tab on':'tab'} onClick={()=>switchMode(m.id)}>{m.name}</button>)}</div>
    {mode==='image'&&<div className="panel">
     {!preview?<button className={`drop ${dragging?'drag':''}`} onClick={()=>inputRef.current?.click()} onDragOver={e=>{e.preventDefault();setDragging(true)}} onDragLeave={()=>setDragging(false)} onDrop={e=>{e.preventDefault();setDragging(false);chooseImage(e.dataTransfer.files?.[0])}}><strong>Drop an image to inspect</strong><span>or browse files from your device</span><small>JPG · PNG · WEBP · 10 MB MAX</small></button>
     :<div className="preview"><img src={preview} alt="Selected image"/><div><b>{file.name}</b><span>{(file.size/1024).toFixed(0)} KB · ready</span><button className="linkbtn" onClick={reset}>Replace image</button></div></div>}
@@ -118,7 +120,7 @@ export default function App(){
     {history.map(h=><div className="hrow" key={h.id}><span>{h.label}</span><small>{h.time} · {h.mode}</small><b className={flagged(h.result)?'frisk':'fok'}>{flagged(h.result)?'FLAG':'CLEAR'}</b></div>)}
     <p className="warn">Session only — browser memory, gone on reload.</p></div>}
   </section>
-  <section id="how" className="band"><h2>Guard. Check. <em>Stop.</em></h2>
+  <section id="how" className="band reveal"><h2>Guard. Check. <em>Stop.</em></h2>
    <div className="cols">
     <div><span className="num">01</span><h3>Photo Guard <i>early access</i></h3><p>Register originals in a provenance hash vault — proof yours existed first.</p></div>
     <div><span className="num">02</span><h3>Verified Report <i>live</i></h3><p>Image, message, and link checks today, with a privacy-safe one-page report.</p></div>
@@ -127,14 +129,14 @@ export default function App(){
    <p className="honest">Honest limits: automated output is a likelihood with reasons, never a final verdict. We promise 24-hour filing speed — never platform removal.</p></section>
   <section id="pricing" className="band light"><h2>Pricing for <em>creators first.</em></h2>
    <div className="cols">
-    <div className="price"><h3>Free Check</h3><b>BDT 0</b><p>Image, message, and link checks with reports. Live today.</p></div>
-    <div className="price"><h3>Creator Guard</h3><b>BDT 2,999<small>/month</small></b><p>Photo Guard, misuse monitoring, priority reports. Early access.</p></div>
-    <div className="price"><h3>Incident Pack</h3><b>BDT 15,000<small>/case</small></b><p>Evidence pack, human verification, takedown filing, GD dossier. Early access.</p></div>
+    <div className="price reveal"><h3>Free Check</h3><b>BDT 0</b><p>Image, message, and link checks with reports. Live today.</p></div>
+    <div className="price reveal"><h3>Creator Guard</h3><b>BDT 2,999<small>/month</small></b><p>Photo Guard, misuse monitoring, priority reports. Early access.</p></div>
+    <div className="price reveal"><h3>Incident Pack</h3><b>BDT 15,000<small>/case</small></b><p>Evidence pack, human verification, takedown filing, GD dossier. Early access.</p></div>
    </div></section>
   <section id="team" className="band"><h2>Team <em>ShieldVex.</em></h2>
    <p className="teamline">Built in Bangladesh for creators whose face is their business — starting with a working check engine, growing into guard and stop.</p>
    <p className="honest">Prototype models: CIFAKE image benchmark (4,000 samples), mixed phishing text corpus (20,136 records), URL benchmark (10,000 samples). Estimates can be wrong — never use alone for payments, identity, or legal decisions.</p></section>
-  <footer className="bottom"><span>🛡 Shield<b>Vex</b></span><span>English-first, Bangla support · Identity guarded</span></footer>
+  <footer className="bottom reveal"><span>🛡 Shield<b>Vex</b></span><span>English-first, Bangla support · Identity guarded</span></footer>
   {result&&<section className="print-sheet"><header><b>SHIELDVEX</b><small>ONE-PAGE ANALYSIS REPORT</small></header>
    <p>Report ID <b>{result.reportId}</b> · {new Date(result.createdAt).toLocaleString()}</p><h1>{assessment(result)}</h1>
    <p><b>{result.type==='image'?'Model confidence':'Estimated phishing risk score'}: {pct(result)}%</b></p>
