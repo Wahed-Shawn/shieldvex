@@ -112,3 +112,20 @@ textarea{min-height:190px;resize:vertical}
 .meter span{transition:width .9s ease-out}
 .upload-bar:hover{transform:translateY(-1px)}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.stage .scene{transform:none}.meter span{transition:none}}
+
+/* hero entrance: sequenced, never together */
+@keyframes heroIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes posterIn{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:scale(1)}}
+.hero-kicker{animation:heroIn .7s ease-out both}
+.hero h1{animation:heroIn .8s .12s ease-out both}
+.hero .sub{animation:heroIn .8s .28s ease-out both}
+.hero .upload-bar{animation:heroIn .8s .44s ease-out both}
+.hero .features .row{animation:heroIn .7s ease-out both}
+.hero .features .row:nth-child(1){animation-delay:.62s}
+.hero .features .row:nth-child(2){animation-delay:.74s}
+.hero .features .row:nth-child(3){animation-delay:.86s}
+.hero .foot{animation:heroIn .8s 1s ease-out both}
+.stage{animation:posterIn 1.2s ease-out both}
+.stage .caption{animation:heroIn .8s 1.05s ease-out both}
+.stage .seal{animation:heroIn .8s 1.18s ease-out both}
+@media (prefers-reduced-motion:reduce){.hero-kicker,.hero h1,.hero .sub,.hero .upload-bar,.hero .features .row,.hero .foot,.stage,.stage .caption,.stage .seal{animation:none}}
