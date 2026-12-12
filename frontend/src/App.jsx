@@ -133,15 +133,19 @@ export default function App(){
     <div className="price reveal"><h3>Pro</h3><b>৳600<small>/month · $5</small></b><p>Unlimited Photo Guard + 3 PDF reports. Early access.</p></div>
     <div className="price reveal"><h3>Pro Plus</h3><b>৳1,200<small>/month · $10</small></b><p>Unlimited Photo Guard + 10 PDF reports. Early access.</p></div>
    </div></section>
-  <section id="team" className="band"><h2>Team <em>ShieldVex.</em></h2>
-   <p className="teamline">Built in Bangladesh for creators whose face is their business — Department of CSE, IIUC. Hult Prize 2026–27 · SDG 16 &amp; SDG 5.</p>
-   <div className="cols cols4">
-    <div className="price reveal"><h3>Aritra Dev Tirtha</h3><p>Team Lead &amp; Business Strategy — roadmap, unit economics, partnerships.</p><a className="team-mail" href="mailto:aritradev222@gmail.com">aritradev222@gmail.com</a></div>
-    <div className="price reveal"><h3>Samir Bin Abdul Karim</h3><p>Marketing &amp; GTM — Reels engine, creator seeding, outreach.</p><a className="team-mail" href="mailto:not.samir.00@gmail.com">not.samir.00@gmail.com</a></div>
-    <div className="price reveal"><h3>Ashabul Yamin Tuhin</h3><p>AI &amp; Backend Engineer — Photo Guard, verification models, serverless GPU.</p><a className="team-mail" href="mailto:ashabulyamintuhin@gmail.com">ashabulyamintuhin@gmail.com</a></div>
-    <div className="price reveal"><h3>Wahed Chowdhury Shawn</h3><p>Full-Stack Developer — web UI, zero-storage pipeline, bKash checkout.</p><a className="team-mail" href="mailto:wahedchowdhuryshawn@gmail.com">wahedchowdhuryshawn@gmail.com</a></div>
+  <section id="team" className="band team-premium">
+   <div className="team-left reveal"><span className="contact-kicker">THE TEAM</span>
+    <h2>Four people.<br/><em>One shield.</em></h2>
+    <p className="teamline">Department of CSE, IIUC.<br/>Hult Prize 2026–27 · SDG 16 &amp; SDG 5.</p>
+    <div className="team-seal"><span>GUARDED<small>SHIELDVEX</small></span></div>
    </div>
-   <p className="honest">Prototype models: CIFAKE image benchmark (4,000 samples), mixed phishing text corpus (20,136 records), URL benchmark (10,000 samples). Estimates can be wrong — never use alone for payments, identity, or legal decisions.</p></section>
+   <div className="team-rows">
+    <div className="team-row reveal"><span className="num">01</span><div><h3>Aritra Dev Tirtha</h3><p>Team Lead &amp; Business Strategy</p><small>Roadmap · unit economics · partnerships</small><a href="mailto:aritradev222@gmail.com">aritradev222@gmail.com ↗</a></div></div>
+    <div className="team-row reveal"><span className="num">02</span><div><h3>Samir Bin Abdul Karim</h3><p>Marketing &amp; GTM</p><small>Reels engine · creator seeding · outreach</small><a href="mailto:not.samir.00@gmail.com">not.samir.00@gmail.com ↗</a></div></div>
+    <div className="team-row reveal"><span className="num">03</span><div><h3>Ashabul Yamin Tuhin</h3><p>AI &amp; Backend Engineer</p><small>Photo Guard · verification models · serverless GPU</small><a href="mailto:ashabulyamintuhin@gmail.com">ashabulyamintuhin@gmail.com ↗</a></div></div>
+    <div className="team-row reveal"><span className="num">04</span><div><h3>Wahed Chowdhury Shawn</h3><p>Full-Stack Developer</p><small>Web UI · zero-storage pipeline · bKash checkout</small><a href="mailto:wahedchowdhuryshawn@gmail.com">wahedchowdhuryshawn@gmail.com ↗</a></div></div>
+   </div>
+   <p className="honest team-honest">Prototype models: CIFAKE image benchmark (4,000 samples), mixed phishing text corpus (20,136 records), URL benchmark (10,000 samples). Estimates can be wrong — never use alone for payments, identity, or legal decisions.</p></section>
   <footer className="bottom reveal"><span>🛡 Shield<b>Vex</b></span><span>English-first, Bangla support · Identity guarded</span></footer>
   {result&&<section className="print-sheet"><header><b>SHIELDVEX</b><small>ONE-PAGE ANALYSIS REPORT</small></header>
    <p>Report ID <b>{result.reportId}</b> · {new Date(result.createdAt).toLocaleString()}</p><h1>{assessment(result)}</h1>
