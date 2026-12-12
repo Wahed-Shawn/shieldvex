@@ -79,8 +79,8 @@ export default function App(){
     <p className="foot">Live today: image, message &amp; link checks · English-first, Bangla support · 24-hour filing SLA</p>
    </section>
    <section className="stage" title="Click to rotate" onClick={()=>setFemaleFront(f=>!f)}>
-    <div className={`scene ${femaleFront?'front':'back'}`}><img src="/poster-female-front.png" alt="Hijabi creator in front, male creator behind, identities guarded"/></div>
-    <div className={`scene ${femaleFront?'back':'front'}`}><img src="/poster-male-front.png" alt="Male creator in front, hijabi creator behind, identities guarded"/></div>
+    <div className={`scene ${femaleFront?'front':'back'}`}><img src="/poster-female-front.webp" alt="Hijabi creator in front, male creator behind, identities guarded"/></div>
+    <div className={`scene ${femaleFront?'back':'front'}`}><img src="/poster-male-front.webp" alt="Male creator in front, hijabi creator behind, identities guarded"/></div>
     <span className="caption">Identities guarded</span>
     <span className="seal"><span>GUARDED<small>SHIELDVEX</small></span></span>
    </section>
