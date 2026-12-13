@@ -166,6 +166,43 @@ def analyze_url():
                     "note": "URL text only; this service does not visit the site or check live reputation."})
 
 
+@app.post("/api/report-pdf")
+def report_pdf():
+    """Launch-grade PDF: real selectable text EN/BN via WeasyPrint shaping. In-memory only."""
+    from flask import Response
+    import html as _h
+    data = request.get_json(silent=True) or {}
+    lang = data.get("lang", "en"); kind = data.get("kind", "check")
+    rid = _h.escape(str(data.get("id", "SVX")))[:60]
+    rows = data.get("rows", [])[:12]; links = data.get("links", [])[:20]
+    verdict = _h.escape(str(data.get("verdict", "")))[:120]
+    score = _h.escape(str(data.get("score", "")))[:20]
+    bn = lang == "bn"
+    tag = ("পরীক্ষার রিপোর্ট" if kind == "check" else "প্রমাণ প্যাকেজ") if bn else ("ANALYSIS REPORT" if kind == "check" else "EVIDENCE PACKAGE")
+    rows_html = "".join(f"<tr><td class='k'>{_h.escape(str(k))}</td><td>{_h.escape(str(v))}</td></tr>" for k, v in rows)
+    links_html = "".join(f"<p class='link'>{i+1}. {_h.escape(str(l))}</p>" for i, l in enumerate(links))
+    font = (BASE / "fonts" / "NotoSansBengali-Regular.ttf").as_uri()
+    fontb = (BASE / "fonts" / "NotoSansBengali-Bold.ttf").as_uri()
+    doc_html = f"""<style>@page{{size:A4;margin:15mm}}@font-face{{font-family:BN;src:url({font})}}@font-face{{font-family:BN;font-weight:bold;src:url({fontb})}}
+    body{{font-family:BN,sans-serif;color:#1a1815}}h1{{font-size:22pt;margin:0}}.tag{{color:#c2411f;font-weight:bold;float:right}}
+    .meta{{color:#757068}}.rule{{border-top:2px solid #1a1815;margin:12px 0}}.box{{background:#f7f5f0;border:1px solid #e2ddd4;border-radius:10px;padding:18px}}
+    .verdict{{font-size:26pt;font-weight:bold}}table{{width:100%;border-collapse:collapse;margin-top:24px}}td{{border-top:1px solid #e2ddd4;padding:12px 0;color:#757068}}
+    td.k{{color:#1a1815;font-weight:bold;width:35%}}h2{{margin-top:28px}}.foot{{color:#757068;border-top:1px solid #e2ddd4;margin-top:60px;padding-top:10px;font-size:9pt}}</style>
+    <span class='tag'>{tag}</span><h1>ShieldVex</h1><p class='meta'>{'রিপোর্ট' if bn else 'Report'} {rid} · Asia/Dhaka</p><div class='rule'></div>
+    <div class='box'><p style='color:#c2411f;font-weight:bold'>{'সিদ্ধান্ত' if bn else 'CONCLUSION'}</p><p class='verdict'>{verdict}</p>
+    <p>{('মডেল স্কোর ' + score + '% · সম্ভাবনার সংকেত। প্রমাণ নয়।') if bn and score else ('Model score ' + score + '% · Likelihood signal. Not proof.' if score else '')}</p></div>
+    <table>{rows_html}</table>{links_html}
+    <h2>{'ব্যাখ্যা ও সীমা' if bn else 'Interpretation & limitations'}</h2>
+    <p style='color:#757068'>{'মেশিনের অনুমান ভুল হতে পারে। মানুষের যাচাই-ই সিদ্ধান্ত নেবে।' if bn else 'Automated estimate can be wrong. Human review decides.'}</p>
+    <p class='foot'>{rid} · ShieldVex · {'পরিচয় সুরক্ষিত' if bn else 'Identity guarded'} · {'পৃষ্ঠা ১ / ১' if bn else 'Page 1 of 1'}</p>"""
+    try:
+        from weasyprint import HTML
+        pdf = HTML(string=doc_html).write_pdf()
+    except Exception as exc:
+        return jsonify({"error": f"PDF generation unavailable: {exc}"}), 503
+    return Response(pdf, mimetype="application/pdf", headers={"Content-Disposition": f"attachment; filename=shieldvex-{kind}-{rid}-{lang}.pdf"})
+
+
 @app.errorhandler(413)
 def too_large(_):
     return jsonify({"error": "Image too large. Maximum upload size is 10 MB."}), 413
