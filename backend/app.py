@@ -176,6 +176,8 @@ def report_pdf():
     rid = _h.escape(str(data.get("id", "SVX")))[:60]
     rows = data.get("rows", [])[:12]; links = data.get("links", [])[:20]
     verdict = _h.escape(str(data.get("verdict", "")))[:120]
+    image = str(data.get("image", ""))[:3000000]
+    img_html = f"<img src='{image}' style='max-width:100%;max-height:100%;object-fit:contain'>" if image.startswith("data:image/") else ""
     score = _h.escape(str(data.get("score", "")))[:20]
     bn = lang == "bn"
     tag = ("পরীক্ষার রিপোর্ট" if kind == "check" else "প্রমাণ প্যাকেজ") if bn else ("ANALYSIS REPORT" if kind == "check" else "EVIDENCE PACKAGE")
@@ -189,8 +191,8 @@ def report_pdf():
     .verdict{{font-size:26pt;font-weight:bold}}table{{width:100%;border-collapse:collapse;margin-top:24px}}td{{border-top:1px solid #e2ddd4;padding:12px 0;color:#757068}}
     td.k{{color:#1a1815;font-weight:bold;width:35%}}h2{{margin-top:28px}}.foot{{color:#757068;border-top:1px solid #e2ddd4;margin-top:60px;padding-top:10px;font-size:9pt}}</style>
     <span class='tag'>{tag}</span><h1>ShieldVex</h1><p class='meta'>{'রিপোর্ট' if bn else 'Report'} {rid} · Asia/Dhaka</p><div class='rule'></div>
-    <div class='box'><p style='color:#c2411f;font-weight:bold'>{'সিদ্ধান্ত' if bn else 'CONCLUSION'}</p><p class='verdict'>{verdict}</p>
-    <p>{('মডেল স্কোর ' + score + '% · সম্ভাবনার সংকেত। প্রমাণ নয়।') if bn and score else ('Model score ' + score + '% · Likelihood signal. Not proof.' if score else '')}</p></div>
+    <div style='display:flex;gap:24px'><div style='width:32%;border:1px solid #e2ddd4;border-radius:10px;height:260px;display:flex;align-items:center;justify-content:center;overflow:hidden'>{img_html}</div><div class='box' style='flex:1'><p style='color:#c2411f;font-weight:bold'>{'সিদ্ধান্ত' if bn else 'CONCLUSION'}</p><p class='verdict'>{verdict}</p>
+    <p>{('মডেল স্কোর ' + score + '% · সম্ভাবনার সংকেত। প্রমাণ নয়।') if bn and score else ('Model score ' + score + '% · Likelihood signal. Not proof.' if score else '')}</p></div></div>
     <table>{rows_html}</table>{links_html}
     <h2>{'ব্যাখ্যা ও সীমা' if bn else 'Interpretation & limitations'}</h2>
     <p style='color:#757068'>{'মেশিনের অনুমান ভুল হতে পারে। মানুষের যাচাই-ই সিদ্ধান্ত নেবে।' if bn else 'Automated estimate can be wrong. Human review decides.'}</p>
