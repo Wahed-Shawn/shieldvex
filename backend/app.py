@@ -177,7 +177,7 @@ def report_pdf():
     rows = data.get("rows", [])[:12]; links = data.get("links", [])[:20]
     verdict = _h.escape(str(data.get("verdict", "")))[:120]
     image = str(data.get("image", ""))[:3000000]
-    img_html = f"<img src='{image}' style='max-width:100%;max-height:100%;object-fit:contain'>" if image.startswith("data:image/") else ""
+    img_html = f"<img src='{image}' >" if image.startswith("data:image/") else ""
     score = _h.escape(str(data.get("score", "")))[:20]
     bn = lang == "bn"
     tag = ("পরীক্ষার রিপোর্ট" if kind == "check" else "প্রমাণ প্যাকেজ") if bn else ("ANALYSIS REPORT" if kind == "check" else "EVIDENCE PACKAGE")
@@ -185,24 +185,20 @@ def report_pdf():
     links_html = "".join(f"<p class='link'>{i+1}. {_h.escape(str(l))}</p>" for i, l in enumerate(links))
     font = (BASE / "fonts" / "NotoSansBengali-Regular.ttf").as_uri()
     fontb = (BASE / "fonts" / "NotoSansBengali-Bold.ttf").as_uri()
-    screen = ("ছবি পরীক্ষা" if bn else "IMAGE SCREENING")
+    screen = ("ছবি পরীক্ষা" if bn else "IMAGE SCREENING") if kind=='check' else ("সিদ্ধান্ত" if bn else "CONCLUSION")
     next_html = f"<div class='next'><p class='red'>{'পরবর্তী ধাপ' if bn else 'NEXT STEP'}</p><p><b>{'প্রমাণ তৈরি করে রিপোর্ট করুন।' if bn else 'Build evidence package and file takedown.'}</b></p><p class='red'>shieldvex-nine.vercel.app/#funnel</p></div>" if score else ""
     doc_html = f"""<style>@page{{size:A4;margin:15mm}}@font-face{{font-family:BN;src:url({font})}}@font-face{{font-family:BN;font-weight:bold;src:url({fontb})}}
     body{{font-family:BN,sans-serif;color:#1a1815}}h1{{font-size:20pt;margin:0}}.tag{{color:#c2411f;font-weight:bold;float:right;font-size:9pt}}
     .meta{{color:#757068;font-size:10pt}}.rule{{border-top:2px solid #1a1815;margin:10px 0 22px}}
     .top{{position:relative;height:92mm}}.top>div:first-child{{position:absolute;left:0;top:4mm;width:62mm}}.top>div:last-child{{position:absolute;left:73mm;top:0;width:107mm}}.frame{{width:62mm;height:80mm;border:1px solid #e2ddd4;border-radius:3mm;text-align:center;overflow:hidden;position:relative}}.frame img{{position:absolute;left:2mm;top:11mm;width:58mm;height:58mm;object-fit:contain}}
-    .frame img{{width:58mm;max-height:74mm;object-fit:contain}}.cap{{color:#757068;font-size:9pt;margin-top:8px}}
-    .red{{color:#c2411f;font-weight:bold;font-size:9pt}}.verdict{{font-size:26pt;margin:8px 0 28px;font-family:Georgia,serif}}
+    .red{{color:#c2411f;font-weight:bold;font-size:9pt}}.verdict{{font-size:26pt;margin:8px 0 28px;font-family:Georgia,BN,serif}}
     .score{{font-size:14pt;font-weight:bold}}.sub{{color:#757068}}
     .next{{background:#f7f5f0;border:1px solid #e2ddd4;border-radius:10px;padding:14px 18px;margin-top:22px}}
     table{{width:100%;border-collapse:collapse;margin-top:28px}}td{{border-top:1px solid #e2ddd4;padding:13px 0;color:#757068}}
     td.k{{color:#1a1815;font-weight:bold;width:28%}}h2{{margin-top:30px;font-size:15pt}}
     .foot{{position:fixed;bottom:0;left:0;right:0;color:#757068;border-top:1px solid #e2ddd4;padding-top:10px;font-size:9pt}}</style>
     <span class='tag'>{tag}</span><h1>ShieldVex</h1><p class='meta'>{'রিপোর্ট' if bn else 'Report'} {rid} · Asia/Dhaka</p><div class='rule'></div>
-    <div class='top'><div><div class='frame'>{img_html}</div></div>
-    <div><p class='red'>{screen}</p><p class='verdict'>{verdict}</p>
-    <p class='score'>{'মডেল স্কোর' if bn else 'Model score'} {score}%</p>
-    <p class='sub'>{'সম্ভাবনার সংকেত। প্রমাণ নয়।' if bn else 'High likelihood signal. Not proof.'}</p>{next_html}</div></div>
+    {f"<div class='top'><div><div class='frame'>{img_html}</div></div><div><p class='red'>{screen}</p><p class='verdict'>{verdict}</p><p class='score'>{'মডেল স্কোর' if bn else 'Model score'} {score}%</p><p class='sub'>{'সম্ভাবনার সংকেত। প্রমাণ নয়।' if bn else 'High likelihood signal. Not proof.'}</p>{next_html}</div></div>" if kind=='check' else f"<div class='next'><p class='red'>{screen}</p><p class='verdict'>{verdict}</p><p class='sub'>{'AI মূল্যায়ন: করা হয়নি — স্কোর দাবি নয়।' if bn else 'AI assessment: not assessed — no score claimed.'}</p></div>"}
     <table>{rows_html}</table>{links_html}
     <h2>{'ব্যাখ্যা ও সীমা' if bn else 'Interpretation & limitations'}</h2>
     <p class='sub'>{'মেশিনের অনুমান ভুল হতে পারে। মানুষের যাচাই-ই সিদ্ধান্ত নেবে। উৎস, জালিয়াতি বা নিরাপত্তার প্রমাণ নয়।' if bn else 'Likelihood estimate only. Human review decides. Not proof of origin, fraud, or safety.'}</p>
