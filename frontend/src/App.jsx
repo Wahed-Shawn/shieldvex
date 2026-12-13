@@ -19,7 +19,16 @@ export default function App(){
  async function funnelFile(f){if(!f)return;setFname(f.name);const buf=await f.arrayBuffer();const dig=await crypto.subtle.digest('SHA-256',buf);setFhash([...new Uint8Array(dig)].map(b=>b.toString(16).padStart(2,'0')).join(''));setFstep(2)}
  function evidenceText(){return `SHIELDVEX EVIDENCE PACKAGE\nGenerated: ${new Date().toISOString()}\nOriginal file: ${fname||'not provided'}\nSHA-256: ${fhash||'not computed'}\nSuspicious links:\n${flinks.length?flinks.map(l=>'- '+l).join('\n'):'- none recorded'}\nAI assessment: Not assessed in this local demo. No AI score or heatmap is claimed.\nPrivacy: processed locally in your browser; nothing uploaded by this demo.`}
  function banglaImage(doc,text,x,y,w){const c=document.createElement('canvas');const scale=3;c.width=w*scale*4;c.height=150;const g=c.getContext('2d');g.scale(scale,scale);g.font='24px "Noto Sans Bengali",sans-serif';g.fillStyle='#757068';g.fillText(text,0,30);doc.addImage(c.toDataURL('image/png'),'PNG',x,y,w,7)}
- function banglaPage(doc,lines){doc.addPage();const c=document.createElement('canvas');c.width=1240;c.height=1754;const g=c.getContext('2d');g.fillStyle='#ffffff';g.fillRect(0,0,1240,1754);g.fillStyle='#1a1815';let y=130;lines.forEach(([txt,size,bold,color])=>{g.font=(bold?'700 ':'400 ')+size+'px "Noto Sans Bengali",sans-serif';g.fillStyle=color||'#1a1815';const words=txt.split(' ');let row='';words.forEach(wd=>{if(g.measureText(row+' '+wd).width>1060){g.fillText(row,90,y);y+=size*1.55;row=wd}else row=row?row+' '+wd:wd});g.fillText(row,90,y);y+=size*1.9});doc.addImage(c.toDataURL('image/png'),'PNG',0,0,210,297)}
+ function banglaPage(doc,lines){doc.addPage();const c=document.createElement('canvas');c.width=1240;c.height=1754;const g=c.getContext('2d');g.fillStyle='#ffffff';g.fillRect(0,0,1240,1754)
+  g.fillStyle='#1a1815';g.font='700 44px "Noto Sans Bengali",sans-serif';g.fillText('ShieldVex',90,105)
+  g.fillStyle='#c2411f';g.font='700 24px "Noto Sans Bengali",sans-serif';const tag=lines[0][0].split('·')[1]||'';g.fillText(tag.trim(),1240-90-g.measureText(tag.trim()).width,100)
+  g.fillStyle='#1a1815';g.fillRect(90,140,1060,4)
+  let y=215;lines.slice(1).forEach(([txt,size,bold,color],i)=>{g.font=(bold?'700 ':'400 ')+size+'px "Noto Sans Bengali",sans-serif';g.fillStyle=color||'#1a1815'
+   if(i===1){g.fillStyle='#f7f5f0';g.strokeStyle='#e2ddd4';g.beginPath();g.roundRect(90,y-48,1060,150,18);g.fill();g.stroke();g.fillStyle=color||'#1a1815'}
+   const words=txt.split(' ');let row='';words.forEach(wd=>{if(g.measureText(row+' '+wd).width>1000){g.fillText(row,120,y);y+=size*1.55;row=wd}else row=row?row+' '+wd:wd});g.fillText(row,120,y);y+=size*1.9
+   if(i===2)y+=55})
+  g.strokeStyle='#e2ddd4';g.beginPath();g.moveTo(90,1640);g.lineTo(1150,1640);g.stroke();g.fillStyle='#757068';g.font='400 22px "Noto Sans Bengali",sans-serif';g.fillText('ShieldVex · পরিচয় সুরক্ষিত · পৃষ্ঠা ১ / ১',90,1685)
+  doc.addImage(c.toDataURL('image/png'),'PNG',0,0,210,297)}
  async function downloadEvidence(lang='en'){const{jsPDF}=await import('jspdf');const doc=new jsPDF({unit:'mm',format:'a4'});const id='SVX-'+new Date().getFullYear()+'-'+Math.random().toString(36).slice(2,6).toUpperCase();const ink=[22,20,18],mut=[115,110,102],verm=[194,65,31],line=[225,220,210]
   doc.setTextColor(...ink);doc.setFont('helvetica','bold');doc.setFontSize(22);doc.text('ShieldVex',15,18)
   doc.setTextColor(...verm);doc.setFontSize(10);doc.text('EVIDENCE PACKAGE',195,18,{align:'right'})
