@@ -190,8 +190,8 @@ def report_pdf():
     doc_html = f"""<style>@page{{size:A4;margin:15mm}}@font-face{{font-family:BN;src:url({font})}}@font-face{{font-family:BN;font-weight:bold;src:url({fontb})}}
     body{{font-family:BN,sans-serif;color:#1a1815}}h1{{font-size:20pt;margin:0}}.tag{{color:#c2411f;font-weight:bold;float:right;font-size:9pt}}
     .meta{{color:#757068;font-size:10pt}}.rule{{border-top:2px solid #1a1815;margin:10px 0 22px}}
-    .top{{display:flex;gap:26px}}.frame{{width:62mm;height:78mm;border:1px solid #e2ddd4;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}}
-    .frame img{{max-width:58mm;max-height:74mm}}.cap{{color:#757068;font-size:9pt;margin-top:8px}}
+    .top{{display:table;width:100%}}.top>div{{display:table-cell;vertical-align:top}}.top>div:first-child{{width:66mm;padding-right:8mm}}.frame{{width:62mm;height:78mm;border:1px solid #e2ddd4;border-radius:10px;text-align:center;overflow:hidden}}.frame img{{margin-top:2mm}}
+    .frame img{{width:58mm;max-height:74mm;object-fit:contain}}.cap{{color:#757068;font-size:9pt;margin-top:8px}}
     .red{{color:#c2411f;font-weight:bold;font-size:9pt}}.verdict{{font-size:26pt;margin:8px 0 34px}}
     .score{{font-size:14pt;font-weight:bold}}.sub{{color:#757068}}
     .next{{background:#f7f5f0;border:1px solid #e2ddd4;border-radius:10px;padding:14px 18px;margin-top:22px}}
