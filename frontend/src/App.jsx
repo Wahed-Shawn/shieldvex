@@ -62,7 +62,7 @@ export default function App(){
   doc.setTextColor(...mut);doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(`Report ${result.reportId} · ${new Date(result.createdAt).toLocaleString('en-GB',{timeZone:'Asia/Dhaka'})} · Asia/Dhaka`,15,24)
   doc.setDrawColor(...ink);doc.setLineWidth(.6);doc.line(15,28,195,28)
   let top=36
-  if(result.type==='image'&&preview){try{const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=preview});const ratio=Math.min(62/img.width,78/img.height);doc.addImage(preview,'JPEG',15,top,img.width*ratio,img.height*ratio);doc.setTextColor(...mut);doc.setFontSize(9);doc.text('Analysed image · '+(result.inputReference||'uploaded image'),15,top+img.height*ratio+6)}catch(e){}}
+  if(result.type==='image'&&preview){try{const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=preview});doc.setFillColor(247,245,240);doc.setDrawColor(...line);doc.roundedRect(15,top,62,78,3,3,'FD');const ratio=Math.min(58/img.width,74/img.height);const w=img.width*ratio,h=img.height*ratio;doc.addImage(preview,'JPEG',15+(62-w)/2,top+(78-h)/2,w,h);doc.setTextColor(...mut);doc.setFontSize(9);doc.text('Analysed image · '+(result.inputReference||'uploaded image'),15,top+84)}catch(e){}}
   const x=result.type==='image'&&preview?88:15
   doc.setTextColor(...verm);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text(result.type.toUpperCase()+' SCREENING',x,top+4)
   doc.setTextColor(...ink);doc.setFont('times','normal');doc.setFontSize(26);doc.text(doc.splitTextToSize(assessment(result),105),x,top+15)
