@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700&display=swap');
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{background:#0e0d0c;color:#f6f2ea;font-family:Inter,system-ui,sans-serif}
+html,body{overflow-x:clip}body{background:#0e0d0c;color:#f6f2ea;font-family:Inter,system-ui,sans-serif}
 button{font:inherit;cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}
 a{color:inherit;text-decoration:none}
 .top{display:flex;justify-content:space-between;align-items:center;padding:min(28px,2.6vh) 56px;height:92px;max-height:11vh}
@@ -71,7 +71,7 @@ textarea{min-height:190px;resize:vertical}
 .history{margin-top:44px}.history-head{display:flex;justify-content:space-between;align-items:center}
 .hrow{display:grid;grid-template-columns:1fr auto auto;gap:22px;padding:14px 0;border-top:1px solid #2a2723;align-items:center}
 .hrow small{color:#aca69c}.frisk{color:#ff7a5c}.fok{color:#4ade80}
-.band{border-top:1px solid #2a2723;max-width:none;padding-left:max(56px,calc((100vw - 1168px)/2));padding-right:max(56px,calc((100vw - 1168px)/2))}
+.band{border-top:1px solid #2a2723;max-width:none;padding-left:max(56px,calc((100% - 1168px)/2));padding-right:max(56px,calc((100% - 1168px)/2))}
 .band.light{background:#f6f2ea;color:#171512}.band.light h2 em{color:#cc4026}
 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin-top:52px}
 .cols h3{font-size:27px;margin:14px 0 10px}.cols h3 i{color:#ffcdb6;font-size:16px}
@@ -170,3 +170,9 @@ linear-gradient(to bottom,#0e0d0c 0%,transparent 12%,transparent 88%,#0e0d0c 100
 .frow input,.frow select{flex:1;min-width:260px;background:#171512;color:#f6f2ea;border:1px solid #2c2824;border-radius:12px;padding:14px 16px;font-size:16px}
 .fcheck{display:flex;gap:12px;align-items:flex-start;color:#f6f2ea;margin:16px 0;line-height:1.5}
 .fevidence{white-space:pre-wrap;background:#100f0e;border:1px solid #2c2824;border-radius:14px;padding:22px;color:#e8e2d6;font-size:14px;line-height:1.65;margin-bottom:20px}
+/* thin scrollbar */
+html{scrollbar-width:thin;scrollbar-color:#3a352f transparent}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#3a352f;border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:#cc4026}
