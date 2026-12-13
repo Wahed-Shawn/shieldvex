@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700&display=swap');
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
 body{background:#0e0d0c;color:#f6f2ea;font-family:Inter,system-ui,sans-serif}
 button{font:inherit;cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}
