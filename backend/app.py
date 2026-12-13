@@ -190,16 +190,16 @@ def report_pdf():
     doc_html = f"""<style>@page{{size:A4;margin:15mm}}@font-face{{font-family:BN;src:url({font})}}@font-face{{font-family:BN;font-weight:bold;src:url({fontb})}}
     body{{font-family:BN,sans-serif;color:#1a1815}}h1{{font-size:20pt;margin:0}}.tag{{color:#c2411f;font-weight:bold;float:right;font-size:9pt}}
     .meta{{color:#757068;font-size:10pt}}.rule{{border-top:2px solid #1a1815;margin:10px 0 22px}}
-    .top{{position:relative;height:92mm}}.top>div:first-child{{position:absolute;left:0;top:0;width:62mm}}.top>div:last-child{{position:absolute;left:73mm;top:0;width:107mm}}.frame{{width:62mm;height:78mm;border:1px solid #e2ddd4;border-radius:3mm;text-align:center;overflow:hidden;position:relative}}.frame img{{position:absolute;left:2mm;top:10mm;width:58mm;height:58mm;object-fit:contain}}
+    .top{{position:relative;height:92mm}}.top>div:first-child{{position:absolute;left:0;top:4mm;width:62mm}}.top>div:last-child{{position:absolute;left:73mm;top:0;width:107mm}}.frame{{width:62mm;height:80mm;border:1px solid #e2ddd4;border-radius:3mm;text-align:center;overflow:hidden;position:relative}}.frame img{{position:absolute;left:2mm;top:11mm;width:58mm;height:58mm;object-fit:contain}}
     .frame img{{width:58mm;max-height:74mm;object-fit:contain}}.cap{{color:#757068;font-size:9pt;margin-top:8px}}
-    .red{{color:#c2411f;font-weight:bold;font-size:9pt}}.verdict{{font-size:26pt;margin:8px 0 28px}}
+    .red{{color:#c2411f;font-weight:bold;font-size:9pt}}.verdict{{font-size:26pt;margin:8px 0 28px;font-family:Georgia,serif}}
     .score{{font-size:14pt;font-weight:bold}}.sub{{color:#757068}}
     .next{{background:#f7f5f0;border:1px solid #e2ddd4;border-radius:10px;padding:14px 18px;margin-top:22px}}
     table{{width:100%;border-collapse:collapse;margin-top:28px}}td{{border-top:1px solid #e2ddd4;padding:13px 0;color:#757068}}
     td.k{{color:#1a1815;font-weight:bold;width:28%}}h2{{margin-top:30px;font-size:15pt}}
-    .foot{{color:#757068;border-top:1px solid #e2ddd4;margin-top:54px;padding-top:10px;font-size:9pt}}</style>
+    .foot{{position:fixed;bottom:0;left:0;right:0;color:#757068;border-top:1px solid #e2ddd4;padding-top:10px;font-size:9pt}}</style>
     <span class='tag'>{tag}</span><h1>ShieldVex</h1><p class='meta'>{'রিপোর্ট' if bn else 'Report'} {rid} · Asia/Dhaka</p><div class='rule'></div>
-    <div class='top'><div><div class='frame'>{img_html}</div><p class='cap'>{'পরীক্ষিত ছবি' if bn else 'Analysed image'}</p></div>
+    <div class='top'><div><div class='frame'>{img_html}</div></div>
     <div><p class='red'>{screen}</p><p class='verdict'>{verdict}</p>
     <p class='score'>{'মডেল স্কোর' if bn else 'Model score'} {score}%</p>
     <p class='sub'>{'সম্ভাবনার সংকেত। প্রমাণ নয়।' if bn else 'High likelihood signal. Not proof.'}</p>{next_html}</div></div>

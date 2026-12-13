@@ -35,7 +35,7 @@ export default function App(){
   g.fillStyle='#757068';F(24,0);g.fillText('রিপোর্ট '+data.id+' · '+new Date().toLocaleString('en-GB',{timeZone:'Asia/Dhaka'})+' · Asia/Dhaka',90,150);g.fillStyle='#1a1815';g.fillRect(90,175,1060,4)
   const wrap=(txt,x,y,max,size,bold,color)=>{F(size,bold);g.fillStyle=color;let row='';txt.split(' ').forEach(wd=>{if(g.measureText(row+' '+wd).width>max){g.fillText(row,x,y);y+=size*1.55;row=wd}else row=row?row+' '+wd:wd});g.fillText(row,x,y);return y+size*1.55}
   if(kind==='check'){
-   if(data.preview){const img=new Image();await new Promise(r=>{img.onload=r;img.onerror=r;img.src=data.preview});g.strokeStyle='#e2ddd4';g.lineWidth=2;g.beginPath();g.roundRect(90,215,365,460,18);g.stroke();const s=Math.min(340/img.width,435/img.height);g.drawImage(img,90+(365-img.width*s)/2,215+(460-img.height*s)/2,img.width*s,img.height*s);g.fillStyle='#757068';F(22,0);g.fillText('পরীক্ষিত ছবি · '+(data.file||''),90,715)}
+   if(data.preview){const img=new Image();await new Promise(r=>{img.onload=r;img.onerror=r;img.src=data.preview});g.strokeStyle='#e2ddd4';g.lineWidth=2;g.beginPath();g.roundRect(90,215,365,460,18);g.stroke();const s=Math.min(340/img.width,435/img.height);g.drawImage(img,90+(365-img.width*s)/2,215+(460-img.height*s)/2,img.width*s,img.height*s);}
    const x=data.preview?520:90;g.fillStyle='#c2411f';F(24,1);g.fillText('ছবি পরীক্ষা',x,245);g.fillStyle='#1a1815';F(56,1);g.fillText(data.verdict,x,320)
    F(34,1);g.fillText('মডেল স্কোর '+data.score+'%',x,430);g.fillStyle='#757068';F(26,0);g.fillText('সম্ভাবনার সংকেত। প্রমাণ নয়।',x,475)
    if(data.flagged){g.fillStyle='#f7f5f0';g.strokeStyle='#e2ddd4';g.beginPath();g.roundRect(x,520,630,155,18);g.fill();g.stroke();g.fillStyle='#c2411f';F(22,1);g.fillText('পরবর্তী ধাপ',x+35,565);g.fillStyle='#1a1815';F(27,1);g.fillText('প্রমাণ তৈরি করে রিপোর্ট করুন।',x+35,610);g.fillStyle='#c2411f';F(24,0);g.fillText('shieldvex-nine.vercel.app/#funnel',x+35,650)}
@@ -95,7 +95,7 @@ export default function App(){
   doc.setTextColor(...mut);doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(`Report ${result.reportId} · ${new Date(result.createdAt).toLocaleString('en-GB',{timeZone:'Asia/Dhaka'})} · Asia/Dhaka`,15,24)
   doc.setDrawColor(...ink);doc.setLineWidth(.6);doc.line(15,28,195,28)
   let top=36
-  if(result.type==='image'&&preview){try{const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=preview});doc.setDrawColor(...line);doc.setLineWidth(.4);doc.roundedRect(15,top,62,78,3,3,'S');const ratio=Math.min(58/img.width,74/img.height);const w=img.width*ratio,h=img.height*ratio;doc.addImage(preview,'JPEG',15+(62-w)/2,top+(78-h)/2,w,h);doc.setTextColor(...mut);doc.setFontSize(9);doc.text('Analysed image · '+(result.inputReference||'uploaded image'),15,top+84)}catch(e){}}
+  if(result.type==='image'&&preview){try{const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=preview});doc.setDrawColor(...line);doc.setLineWidth(.4);doc.roundedRect(15,top,62,78,3,3,'S');const ratio=Math.min(58/img.width,74/img.height);const w=img.width*ratio,h=img.height*ratio;doc.addImage(preview,'JPEG',15+(62-w)/2,top+(78-h)/2,w,h);}catch(e){}}
   const x=result.type==='image'&&preview?88:15
   doc.setTextColor(...verm);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text(result.type.toUpperCase()+' SCREENING',x,top+4)
   doc.setTextColor(...ink);doc.setFont('times','normal');doc.setFontSize(26);doc.text(doc.splitTextToSize(assessment(result),105),x,top+15)
