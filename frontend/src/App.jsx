@@ -56,21 +56,25 @@ export default function App(){
    setResult(enriched);const label=mode==='image'?(file?.name||'Image upload'):mode==='url'?(data.host||'Website URL'):(text.trim().slice(0,58)+(text.trim().length>58?'...':''))
    setHistory(h=>[{id:Date.now(),mode,label,result:enriched,time:now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})},...h].slice(0,5))
   }catch(e){setError(e.message||'Could not connect to the local ShieldVex API.')}finally{setBusy(false)}}
- async function createPdf(){const{jsPDF}=await import('jspdf');const doc=new jsPDF({unit:'mm',format:'a4'});const margin=17,pageWidth=210;let y=18
-  doc.setFillColor(14,13,12);doc.rect(0,0,pageWidth,48,'F');doc.setTextColor(204,64,38);doc.setFont('helvetica','bold');doc.setFontSize(10);doc.text('SHIELDVEX',margin,y)
-  y+=11;doc.setTextColor(246,242,234);doc.setFontSize(21);doc.text('Analysis report',margin,y);y+=7;doc.setTextColor(172,166,156);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(`Report ID ${result.reportId}     ${new Date(result.createdAt).toLocaleString()}`,margin,y)
-  y=59;doc.setTextColor(120,114,104);doc.setFont('helvetica','bold');doc.setFontSize(8);doc.text(`${result.type.toUpperCase()} SCREENING RESULT`,margin,y);y+=9
-  doc.setTextColor(...(flagged(result)?[190,53,69]:[26,130,93]));doc.setFontSize(17);doc.text(assessment(result),margin,y);y+=8
-  doc.setTextColor(35,32,28);doc.setFontSize(10);doc.text(`${result.type==='image'?'Model confidence':'Estimated phishing risk score'}: ${pct(result)}%`,margin,y);y+=11
-  doc.setDrawColor(220,214,204);doc.line(margin,y,pageWidth-margin,y);y+=8;doc.setFontSize(9);doc.text('ANALYSIS DETAILS',margin,y);y+=7;doc.setFont('helvetica','normal')
-  const dl=doc.splitTextToSize(reportInput(result),pageWidth-margin*2);doc.text(dl,margin,y);y+=dl.length*4.8+4
-  doc.setFont('helvetica','bold');doc.text('Observable indicators',margin,y);y+=5;doc.setFont('helvetica','normal')
-  const fl=doc.splitTextToSize(result.indicators?.length?result.indicators.join('; '):'No simple pattern indicators reported',pageWidth-margin*2);doc.text(fl,margin,y);y+=fl.length*4.7+5
-  doc.setFont('helvetica','bold');doc.text('Model context',margin,y);y+=5;doc.setFont('helvetica','normal')
-  const ml=doc.splitTextToSize(modelContext(result),pageWidth-margin*2);doc.text(ml,margin,y);y+=ml.length*4.7+7
-  doc.setFillColor(246,242,234);doc.roundedRect(margin,y,pageWidth-margin*2,39,2,2,'F');y+=7;doc.setFont('helvetica','bold');doc.text('INTERPRETATION & LIMITATIONS',margin+5,y);y+=6
-  doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.text(doc.splitTextToSize('This automated estimate can be wrong and is not proof of image origin, fraud, or safety. Educational prototype, not a forensic or security verdict. A lower-risk result does not guarantee safety. Sensitive message text and full URL paths are intentionally excluded.',pageWidth-margin*2-10),margin+5,y)
-  doc.setFontSize(8);doc.text('Generated locally by ShieldVex - Identity guarded - Informational use only',margin,283)
+ async function createPdf(){const{jsPDF}=await import('jspdf');const doc=new jsPDF({unit:'mm',format:'a4'});const ink=[26,24,21],mut=[118,112,104],verm=[194,65,31],line=[226,221,212]
+  doc.setTextColor(...ink);doc.setFont('helvetica','bold');doc.setFontSize(20);doc.text('ShieldVex',15,17)
+  doc.setTextColor(...verm);doc.setFontSize(9);doc.text('ANALYSIS REPORT',195,17,{align:'right'})
+  doc.setTextColor(...mut);doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(`Report ${result.reportId} · ${new Date(result.createdAt).toLocaleString('en-GB',{timeZone:'Asia/Dhaka'})} · Asia/Dhaka`,15,24)
+  doc.setDrawColor(...ink);doc.setLineWidth(.6);doc.line(15,28,195,28)
+  let top=36
+  if(result.type==='image'&&preview){try{const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=preview});const ratio=Math.min(62/img.width,78/img.height);doc.addImage(preview,'JPEG',15,top,img.width*ratio,img.height*ratio);doc.setTextColor(...mut);doc.setFontSize(9);doc.text('Analysed image · '+(result.inputReference||'uploaded image'),15,top+img.height*ratio+6)}catch(e){}}
+  const x=result.type==='image'&&preview?88:15
+  doc.setTextColor(...verm);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text(result.type.toUpperCase()+' SCREENING',x,top+4)
+  doc.setTextColor(...ink);doc.setFont('times','normal');doc.setFontSize(26);doc.text(doc.splitTextToSize(assessment(result),105),x,top+15)
+  doc.setFont('helvetica','bold');doc.setFontSize(14);doc.text((result.type==='image'?'Model score ':'Risk score ')+pct(result)+'%',x,top+38)
+  doc.setTextColor(...mut);doc.setFont('helvetica','normal');doc.setFontSize(11);doc.text(flagged(result)?'High likelihood signal. Not proof.':'Lower likelihood signal. Not a guarantee.',x,top+45)
+  if(flagged(result)){doc.setFillColor(247,245,240);doc.setDrawColor(...line);doc.roundedRect(x,top+52,107,26,3,3,'FD');doc.setTextColor(...verm);doc.setFont('helvetica','bold');doc.setFontSize(8);doc.text('NEXT STEP',x+6,top+59);doc.setTextColor(...ink);doc.setFontSize(10);doc.text('Build evidence package and file takedown.',x+6,top+65);doc.setTextColor(...verm);doc.setFont('helvetica','normal');doc.textWithLink('shieldvex-nine.vercel.app/#funnel',x+6,top+72,{url:'https://shieldvex-nine.vercel.app/#funnel'})}
+  let y=132
+  const rows=[['Input',reportInput(result)],['Indicators',result.indicators?.length?result.indicators.join('; '):'No simple pattern indicators reported'],['Model',modelContext(result)],['Privacy','Message text / URL path excluded']]
+  rows.forEach(([k,v])=>{doc.setDrawColor(...line);doc.line(15,y,195,y);doc.setTextColor(...ink);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text(k,15,y+7);doc.setTextColor(...mut);doc.setFont('helvetica','normal');doc.setFontSize(10);const ls=doc.splitTextToSize(v,118);doc.text(ls,62,y+7);y+=Math.max(14,ls.length*5+8)})
+  y+=8;doc.setTextColor(...ink);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text('Interpretation & limitations',15,y);y+=8
+  doc.setTextColor(...mut);doc.setFont('helvetica','normal');doc.setFontSize(11);doc.text(doc.splitTextToSize((result.note||'This automated estimate can be wrong.')+' Human review decides. Not proof of origin, fraud, or safety. Lower score does not guarantee safety.',180),15,y+4)
+  doc.setDrawColor(...line);doc.line(15,282,195,282);doc.setTextColor(...mut);doc.setFontSize(9);doc.text(`${result.reportId} · ShieldVex · Identity guarded · Page 1 of 1`,15,288)
   return{doc,filename:`shieldvex-report-${result.reportId.toLowerCase()}.pdf`,blob:doc.output('blob')}}
  async function downloadPdf(){try{const p=await createPdf();p.doc.save(p.filename);setNotice('One-page PDF report downloaded.')}catch(e){setError(`Could not create PDF report: ${e.message}`)}}
  async function shareReport(){try{const p=await createPdf();const f=new File([p.blob],p.filename,{type:'application/pdf'})
